@@ -60,7 +60,7 @@ public class HotelMcpTools {
 
         long durationMs = System.currentTimeMillis() - startTime;
         log.info("getFilteredHotel resolved in {} ms, payload sent to MCP client: [rooms={}, guests={}, bookings={}, payments={}]",
-                durationMs, rooms, guests, bookings, payments.values());
+                durationMs, abbreviate(rooms), abbreviate(guests), abbreviate(bookings), abbreviate(payments.values()));
 
         return filteredHotel;
     }
@@ -118,5 +118,11 @@ public class HotelMcpTools {
     }
 
     public record HotelStatisticsDTO(int guests, int rooms, int bookings, int payments) {}
+
+    private static String abbreviate(Object value) {
+        final int MAX_LOG_LENGTH = 200;
+        String text = String.valueOf(value);
+        return text.length() > MAX_LOG_LENGTH ? text.substring(0, MAX_LOG_LENGTH) + "..." : text;
+    }
 
 }

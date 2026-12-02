@@ -61,7 +61,7 @@ public class McpToolConfig {
                     long start = System.nanoTime();
                     McpSchema.CallToolResult result = specification.callHandler().apply(context, request);
                     long durationMs = (System.nanoTime() - start) / 1_000_000;
-                    log.info("MCP tool '{}' answered in {} ms", request.name(), durationMs);
+                    log.info("#### MCP tool '{}' answered in {} ms ####", request.name(), durationMs);
                     return withDuration(result, durationMs);
                 })
                 .build();
